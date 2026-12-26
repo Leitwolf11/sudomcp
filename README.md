@@ -42,7 +42,7 @@ go install github.com/leitwolf11/sudomcp/cmd/sudomcp@latest
 ### Install a Specific Version
 
 ```bash
-go install github.com/leitwolf11/sudomcp/cmd/sudomcp@v1.1.0
+go install github.com/leitwolf11/sudomcp/cmd/sudomcp@v0.1.0
 ```
 
 ### Install from a Local Checkout

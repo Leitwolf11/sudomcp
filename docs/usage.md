@@ -63,7 +63,7 @@ Returns non-sensitive server diagnostics without prompting for approval or loadi
 
 ```json
 {
-  "version": "v1.1.0",
+  "version": "v0.1.0",
   "os": "linux",
   "arch": "amd64",
   "password_source": "keyring",

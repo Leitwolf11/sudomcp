@@ -9,10 +9,11 @@ All notable changes to SudoMCP by Leitwolf are documented in this file.
 
 This project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
-## [1.1.0] - 2026-12-26
+## [0.1.0] - 2026-12-26
 
-Version 1.0.0 is retracted. It was public for a few hours, so this release changes how the program is
-started without a new major version.
+The versions 1.0.0 and 1.1.0 were published by mistake and are retracted. This version has the
+content of 1.1.0, and the changes below are those since 1.0.0. While the version begins with 0, the
+command line and the configuration can change with every minor version.
 
 ### Added
 

@@ -12,7 +12,7 @@ import (
 )
 
 const (
-	defaultVersion = "v1.1.0"
+	defaultVersion = "v0.1.0"
 	unknownValue   = "unknown"
 )
 

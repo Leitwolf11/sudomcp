@@ -36,7 +36,7 @@ func connectTestClient(
 		Logger:   logging.New(logBuf, slog.LevelDebug),
 		System:   fakeSystem(openCount),
 		Approver: approval.NewApprover(time.Second),
-		Version:  version.Info{Version: "v1.1.0", GOOS: "linux", GOARCH: "amd64"},
+		Version:  version.Info{Version: "v0.1.0", GOOS: "linux", GOARCH: "amd64"},
 		Executor: executor.New(executor.Options{Runner: runnerFunc(fakeExecHandler)}),
 	})
 	if err != nil {

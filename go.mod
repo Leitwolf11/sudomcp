@@ -24,5 +24,5 @@ require (
 	golang.org/x/time v0.15.0 // indirect
 )
 
-// Breaks commands off after 120 seconds and promises a protection that it does not give.
-retract v1.0.0
+// Published by mistake: SudoMCP starts at v0.1.0. v1.1.1 holds this retraction only.
+retract [v1.0.0, v1.1.1]
