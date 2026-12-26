@@ -1,0 +1,7 @@
+{
+  "name": "sudomcp-alex-runner",
+  "private": true,
+  "devDependencies": {
+    "alex": "11.0.1"
+  }
+}

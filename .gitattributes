@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Leitwolf <leitwolf1112@gmail.com>
+# SPDX-License-Identifier: ISC OR 0BSD
+
+* text=auto eol=lf
+*.go text eol=lf diff=golang
+*.md text eol=lf diff=markdown
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+*.txt text eol=lf
+go.mod text eol=lf
+go.sum text eol=lf

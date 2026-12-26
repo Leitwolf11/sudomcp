@@ -1,0 +1,111 @@
+# SPDX-FileCopyrightText: 2026 Leitwolf <leitwolf1112@gmail.com>
+# SPDX-License-Identifier: ISC OR 0BSD
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions: {}
+
+jobs:
+  test:
+    name: Build, Vet, Test, and Fuzz
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27.5"
+          cache: true
+
+      - name: Verify Go modules
+        run: |
+          go mod verify
+          go mod tidy -diff
+
+      - name: Build and vet
+        run: |
+          CGO_ENABLED=0 go build ./...
+          go vet ./...
+
+      - name: Verify non-Linux build rejection
+        run: |
+          if GOOS=darwin GOARCH=amd64 go build ./cmd/sudomcp 2>/dev/null; then
+            echo "Expected non-Linux build to fail"
+            exit 1
+          fi
+
+      - name: Run unit, integration, and fuzz regression tests
+        run: |
+          go test -shuffle=on ./...
+          go test -race -shuffle=on ./...
+
+  matrix-build:
+    name: Linux Architecture Build (${{ matrix.goarch }})
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        goarch: [amd64, arm64, "386", arm, riscv64, ppc64le, s390x]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27.5"
+          cache: true
+
+      - name: Cross-compile for Linux
+        env:
+          TARGET_ARCH: ${{ matrix.goarch }}
+        run: |
+          CGO_ENABLED=0 GOOS=linux GOARCH="${TARGET_ARCH}" go build -o /dev/null ./cmd/sudomcp
+
+  dco:
+    name: Verify DCO Sign-off
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout pull request history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check Signed-off-by trailers
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          missing=0
+          while IFS= read -r sha; do
+            msg=$(git log -1 --pretty=%B "$sha")
+            if ! grep -qE '^Signed-off-by: .+ <.+@.+>$' <<< "$msg"; then
+              echo "Missing DCO Signed-off-by trailer on commit $sha"
+              missing=1
+            fi
+          done < <(git rev-list "${BASE_SHA}..${HEAD_SHA}")
+          exit "$missing"

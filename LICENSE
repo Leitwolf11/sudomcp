@@ -1,0 +1,21 @@
+<!--
+SPDX-FileCopyrightText: 2026 Leitwolf <leitwolf1112@gmail.com>
+SPDX-License-Identifier: ISC OR 0BSD
+-->
+
+# Licensing
+
+SudoMCP by Leitwolf is dual-licensed under the following SPDX license
+expression:
+
+```text
+ISC OR 0BSD
+```
+
+You may choose either the ISC License or the BSD Zero Clause License when
+using, modifying, or distributing this project.
+
+The full license texts are provided in this repository:
+
+- ISC License: `LICENSES/ISC.txt`
+- BSD Zero Clause License: `LICENSES/0BSD.txt`

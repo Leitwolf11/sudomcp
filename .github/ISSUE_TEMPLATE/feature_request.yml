@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 Leitwolf <leitwolf1112@gmail.com>
+# SPDX-License-Identifier: ISC OR 0BSD
+
+name: Feature Request
+description: Propose an enhancement that respects SudoMCP security boundaries.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Describe the proposed capability and why it is needed.
+    validations:
+      required: true
+
+  - type: textarea
+    id: security
+    attributes:
+      label: Security Considerations
+      description: Explain how the proposal preserves fail-closed approval and least privilege.
+    validations:
+      required: true

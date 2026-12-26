@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 Leitwolf <leitwolf1112@gmail.com>
+# SPDX-License-Identifier: ISC OR 0BSD
+
+extends: substitution
+message: "Use American English spelling '%s' instead of '%s'."
+level: error
+ignorecase: true
+swap:
+  authorisation: authorization
+  authorise: authorize
+  authorised: authorized
+  behaviour: behavior
+  cancelled: canceled
+  cancelling: canceling
+  colour: color
+  customise: customize
+  defence: defense
+  initialise: initialize
+  initialised: initialized
+  licence: license
+  minimise: minimize
+  minimised: minimized
+  normalise: normalize
+  optimise: optimize
+  organisation: organization
+  prioritise: prioritize
+  sanitise: sanitize
+  sanitised: sanitized
+  serialisation: serialization
+  serialise: serialize
+  standardise: standardize
+  synchronised: synchronized
+  unauthorised: unauthorized

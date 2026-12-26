@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 Leitwolf <leitwolf1112@gmail.com>
+# SPDX-License-Identifier: ISC OR 0BSD
+
+engines:
+  revive:
+    enabled: true
+  staticcheck:
+    enabled: true
+  gosec:
+    enabled: true
+  duplication:
+    enabled: true
+  metrics:
+    enabled: true
+  eslint:
+    enabled: false
+  oxlint:
+    enabled: false
+  trivy:
+    enabled: false
+
+exclude_paths:
+  - "LICENSES/**"
+  - "DCO"
+  - ".github/alex/**"

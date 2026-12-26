@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Leitwolf <leitwolf1112@gmail.com>
+# SPDX-License-Identifier: ISC OR 0BSD
+
+extends: existence
+message: "Avoid placeholder term '%s' in project documentation."
+level: error
+ignorecase: true
+tokens:
+  - TODO
+  - FIXME
+  - TBD
+  - "lorem ipsum"

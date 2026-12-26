@@ -1,0 +1,112 @@
+# SPDX-FileCopyrightText: 2026 Leitwolf <leitwolf1112@gmail.com>
+# SPDX-License-Identifier: ISC OR 0BSD
+
+name: Release
+
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  verify:
+    name: Verify Release Gates
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27.5"
+          cache: false
+
+      - name: Verify modules, tests, and vulnerabilities
+        run: |
+          go mod verify
+          go mod tidy -diff
+          go vet ./...
+          go test -race -shuffle=on ./...
+          go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
+          govulncheck ./...
+
+      - name: Run golangci-lint
+        uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6 # v10.0.0
+        with:
+          version: v2.16.0
+          args: ./...
+
+      - name: Check REUSE compliance
+        uses: fsfe/reuse-action@676e2d560c9a403aa252096d99fcab3e1132b0f5 # v6.0.0
+
+  publish:
+    name: Build and Publish Linux Release Artifacts
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # Required to publish GitHub Release and upload archives.
+      id-token: write # Required to mint OIDC tokens for build provenance.
+      attestations: write # Required to publish Sigstore build attestations.
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27.5"
+          cache: false
+
+      - name: Build release archives and SHA-256 checksums
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          mkdir -p dist
+          for arch in amd64 arm64 386 arm riscv64 ppc64le s390x; do
+            stage="dist/sudomcp_${TAG_NAME}_linux_${arch}"
+            mkdir -p "${stage}/LICENSES"
+            CGO_ENABLED=0 GOOS=linux GOARCH="${arch}" go build -trimpath -o "${stage}/sudomcp" ./cmd/sudomcp
+            cp LICENSE README.md config.example.json "${stage}/"
+            cp LICENSES/ISC.txt LICENSES/0BSD.txt "${stage}/LICENSES/"
+            GOOS=linux GOARCH="${arch}" go list -deps -f '{{with .Module}}{{if not .Main}}{{.Path}} {{.Dir}}{{end}}{{end}}' ./cmd/sudomcp |
+              sort -u | while read -r module dir; do
+                mkdir -p "${stage}/LICENSES/third-party/${module}"
+                find "${dir}" -maxdepth 1 -type f \( -iname 'LICENSE*' -o -iname 'NOTICE*' -o -iname 'COPYING*' \) \
+                  -exec cp {} "${stage}/LICENSES/third-party/${module}/" \;
+                # A module without a license file must not be shipped unnoticed.
+                [ -n "$(ls -A "${stage}/LICENSES/third-party/${module}")" ]
+              done
+            cp "$(go env GOROOT)/LICENSE" "${stage}/LICENSES/third-party/Go.txt"
+            tar -C dist -czf "dist/sudomcp_${TAG_NAME}_linux_${arch}.tar.gz" "sudomcp_${TAG_NAME}_linux_${arch}"
+            rm -rf "${stage}"
+          done
+          (cd dist && sha256sum ./*.tar.gz > SHA256SUMS.txt)
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: "dist/*.tar.gz"
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          gh release create "${TAG_NAME}" \
+            --generate-notes \
+            --verify-tag \
+            ./dist/*.tar.gz \
+            ./dist/SHA256SUMS.txt

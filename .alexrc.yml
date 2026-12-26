@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Leitwolf <leitwolf1112@gmail.com>
+# SPDX-License-Identifier: ISC OR 0BSD
+
+# Require high profanity confidence to avoid false positives on standard security terms
+# (such as "execution", "reject", "failure", "American").
+profanitySureness: 2
+
+# Allow documented technical terms ("invalid" input/JSON and Linux "host" system).
+allow:
+  - invalid
+  - host-hostess

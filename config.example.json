@@ -1,0 +1,5 @@
+{
+  "password": "Keyring(sudomcp)",
+  "sudo": "/usr/bin/sudo",
+  "timeout": "30m"
+}

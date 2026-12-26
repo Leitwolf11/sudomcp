@@ -1,0 +1,276 @@
+# SPDX-FileCopyrightText: 2026 Leitwolf <leitwolf1112@gmail.com>
+# SPDX-License-Identifier: ISC OR 0BSD
+
+version: "2"
+
+run:
+  go: "1.27"
+  issues-exit-code: 1
+  tests: true
+  modules-download-mode: readonly
+
+output:
+  show-stats: true
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
+
+linters:
+  default: all
+  disable:
+    # Deprecated linters replaced by newer versions in golangci-lint v2.16.0.
+    - exhaustruct
+    - gomodguard
+    - wsl
+    # Conflicts directly with wsl_v5 statement spacing rules.
+    - nlreturn
+    # Incompatible with stdlib and MCP SDK option structs that intentionally use zero values.
+    - exhaustruct_v5
+    # Project does not use ArangoDB, ClickHouse, Ginkgo, Prometheus, Protobuf, OpenTelemetry, SQL, or Testify.
+    - arangolint
+    - clickhouselint
+    - ginkgolinter
+    - promlinter
+    - protogetter
+    - spancheck
+    - unqueryvet
+    # Overlaps with mnd and goconst while flagging idiomatic Go short identifiers.
+    - varnamelen
+    # Conflicts with standard Go error-scoped if statements when combined with wsl_v5.
+    - noinlineerr
+
+  settings:
+    cyclop:
+      max-complexity: 5
+      package-average: 3.0
+
+    depguard:
+      rules:
+        main:
+          list-mode: strict
+          allow:
+            - $gostd
+            - github.com/leitwolf11/sudomcp
+            - github.com/modelcontextprotocol/go-sdk
+            - github.com/spf13/cobra
+            - github.com/zalando/go-keyring
+            - golang.org/x/sys
+            - golang.org/x/term
+
+    dogsled:
+      max-blank-identifiers: 1
+
+    dupl:
+      threshold: 50
+
+    errcheck:
+      check-type-assertions: true
+      check-blank: true
+
+    exhaustive:
+      check:
+        - switch
+        - mapliteral
+        - typeswitch
+      default-signifies-exhaustive: false
+
+    forbidigo:
+      forbid:
+        - pattern: ^print$
+          msg: "Use log/slog on stderr instead of built-in print."
+        - pattern: ^println$
+          msg: "Use log/slog on stderr instead of built-in println."
+        - pattern: ^fmt\.Print.*$
+          msg: "Do not write to stdout; stdout is reserved exclusively for MCP traffic."
+        - pattern: ^panic$
+          msg: "Panic-based control flow is prohibited."
+        - pattern: ^os\.Getenv$
+          msg: "Use os.LookupEnv instead of os.Getenv."
+        - pattern: ^exec\.Command$
+          msg: "Use exec.CommandContext for context-aware process execution."
+      analyze-types: true
+
+    funlen:
+      lines: 30
+      statements: 20
+      ignore-comments: true
+
+    gocognit:
+      min-complexity: 6
+
+    goconst:
+      min-len: 3
+      min-occurrences: 3
+
+    gocritic:
+      enable-all: true
+      disabled-checks:
+        # Conflicts with idiomatic Go switch fallthrough or duplicate checks covered by revive/staticcheck.
+        - unnamedResult
+        - whyNoLint
+
+    gocyclo:
+      min-complexity: 6
+
+    godox:
+      keywords:
+        - TODO
+        - FIXME
+        - BUG
+        - HACK
+        - XXX
+
+    goheader:
+      template: |-
+        SPDX-FileCopyrightText: 2026 Leitwolf <leitwolf1112@gmail.com>
+        SPDX-License-Identifier: ISC OR 0BSD
+
+    gomoddirectives:
+      replace-local: false
+      replace-allow-list: []
+      retract-allow-no-explanation: false
+      exclude-forbidden: true
+      toolchain-forbidden: false
+
+    gosec:
+      severity: low
+      confidence: low
+
+    govet:
+      enable-all: true
+
+    ireturn:
+      allow:
+        - error
+        - stdlib
+        - generic
+
+    lll:
+      line-length: 100
+      tab-width: 4
+
+    maintidx:
+      # maintidx uses the Visual Studio 0-100 normalized scale (MI * 100 / 171),
+      # where 50 corresponds to 85.5 on the classic 0-171 Maintainability Index scale.
+      # Even a 3-line single-return Go function has a maximum normalized score of 78.
+      under: 45
+
+    misspell:
+      locale: US
+
+    mnd:
+      checks:
+        - argument
+        - case
+        - condition
+        - operation
+        - return
+        - assign
+
+    nakedret:
+      max-func-lines: 0
+
+    nestif:
+      min-complexity: 3
+
+    nolintlint:
+      allow-unused: false
+      require-explanation: true
+      require-specific: true
+
+    revive:
+      enable-all-rules: true
+      rules:
+        - name: add-constant
+          disabled: true
+        - name: argument-limit
+          arguments: [4]
+        - name: cognitive-complexity
+          arguments: [5]
+        - name: cyclomatic
+          arguments: [5]
+        - name: file-length-limit
+          arguments:
+            - max: 200
+              skip-comments: false
+              skip-blank-lines: false
+        - name: function-length
+          arguments: [20, 30]
+        - name: function-result-limit
+          arguments: [3]
+        - name: line-length-limit
+          arguments: [100]
+        - name: max-public-structs
+          arguments: [3]
+        - name: unhandled-error
+          arguments: []
+        - name: enforce-map-style
+          disabled: true
+        - name: enforce-slice-style
+          disabled: true
+        - name: flag-parameter
+          disabled: true
+        - name: package-directory-mismatch
+          disabled: true
+
+    staticcheck:
+      checks:
+        - all
+
+    tagliatelle:
+      case:
+        rules:
+          json: snake
+
+    wrapcheck:
+      ignore-sigs:
+        - .Errorf(
+        - errors.New(
+        - errors.Unwrap(
+        - errors.Join(
+      ignore-package-globs:
+        - github.com/leitwolf11/sudomcp/*
+
+  exclusions:
+    generated: disable
+    warn-unused: true
+    presets: []
+    rules:
+      # A test that walks through one story reads better in one piece.
+      - path: _test\.go
+        linters: [cyclop, gocognit, gocyclo, maintidx]
+      - path: _test\.go
+        linters: [revive]
+        text: "^(cognitive-complexity|cyclomatic|file-length-limit):"
+    paths: []
+
+formatters:
+  enable:
+    - gofumpt
+    - gci
+    - golines
+
+  settings:
+    gofumpt:
+      module-path: github.com/leitwolf11/sudomcp
+      extra-rules: true
+
+    gci:
+      sections:
+        - standard
+        - default
+        - prefix(github.com/leitwolf11/sudomcp)
+      custom-order: true
+      no-inline-comments: true
+      no-prefix-comments: true
+
+    golines:
+      max-len: 100
+      tab-len: 4
+      shorten-comments: true
+
+  exclusions:
+    generated: disable
+    warn-unused: true
+    paths: []

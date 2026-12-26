@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 Leitwolf <leitwolf1112@gmail.com>
+# SPDX-License-Identifier: ISC OR 0BSD
+
+name: Bug Report
+description: Report a non-security defect in SudoMCP.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Do not report security vulnerabilities publicly. Use GitHub Private Vulnerability
+        Reporting and never include real passwords or personal configuration files.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Describe the defect clearly in American English.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction Steps
+      description: Provide deterministic steps using sanitized placeholder inputs only.
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Linux architecture, Go version, SudoMCP version, and MCP client name.
+    validations:
+      required: true

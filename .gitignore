@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 Leitwolf <leitwolf1112@gmail.com>
+# SPDX-License-Identifier: ISC OR 0BSD
+
+# Binaries and build outputs
+/sudomcp
+/dist/
+*.exe
+*.test
+*.out
+
+# Coverage and profiling artifacts
+coverage.out
+coverage.html
+*.prof
+
+# Local configuration files that may hold credentials
+config.json
+.env
+.env.*
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Local CI tool dependencies
+.github/alex/node_modules/

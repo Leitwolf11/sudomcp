@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Leitwolf <leitwolf1112@gmail.com>
+# SPDX-License-Identifier: ISC OR 0BSD
+
+* @Leitwolf11
+/.github/ @Leitwolf11
+/internal/approval/ @Leitwolf11
+/internal/authorization/ @Leitwolf11
+/internal/config/ @Leitwolf11
+/internal/executor/ @Leitwolf11
+/internal/server/ @Leitwolf11
+/SECURITY.md @Leitwolf11

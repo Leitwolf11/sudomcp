@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 Leitwolf <leitwolf1112@gmail.com>
+# SPDX-License-Identifier: ISC OR 0BSD
+
+globs:
+  - "**/*.md"
+  - "!LICENSES/**"
+  - "!.git/**"
+
+config:
+  default: true
+  MD013:
+    line_length: 100
+    code_blocks: false
+    tables: false
+  MD024:
+    siblings_only: true
+  MD033:
+    allowed_elements: []
+  MD041: true

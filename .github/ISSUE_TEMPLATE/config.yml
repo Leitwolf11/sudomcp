@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Leitwolf <leitwolf1112@gmail.com>
+# SPDX-License-Identifier: ISC OR 0BSD
+
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability Reporting
+    url: https://github.com/Leitwolf11/sudomcp/security/advisories/new
+    about: Report security vulnerabilities privately instead of opening a public issue.
