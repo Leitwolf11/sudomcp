@@ -11,7 +11,7 @@ Security fixes are provided for the latest release series on supported Linux arc
 
 | Version | Supported |
 | --- | --- |
-| Latest `v1.x` / `main` | Yes |
+| Latest `v0.x` / `main` | Yes |
 | Older minor or major releases | No |
 
 ## Reporting a Vulnerability

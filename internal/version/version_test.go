@@ -33,7 +33,7 @@ func TestFromBuildInfoMissing(t *testing.T) {
 
 	info := version.FromBuildInfo(nil, false)
 	assertVersionInfo(t, &info, &version.Info{
-		Version:   "v1.1.0",
+		Version:   "v0.1.0",
 		Commit:    unknownVal,
 		BuildTime: unknownVal,
 	})
@@ -72,7 +72,7 @@ func TestFromBuildInfoDevelAndEmptySettings(t *testing.T) {
 
 	info := version.FromBuildInfo(bi, true)
 	assertVersionInfo(t, &info, &version.Info{
-		Version:   "v1.1.0",
+		Version:   "v0.1.0",
 		Commit:    unknownVal,
 		BuildTime: unknownVal,
 	})
