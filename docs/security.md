@@ -46,8 +46,8 @@ Understand and accept every limitation below before deploying SudoMCP:
   read the same `0600` credential files and inspect same-user environment data. File
   permissions alone do not isolate processes running under the same UID.
 - **An unlocked keyring is not a security boundary either:** it protects the password on disk, but
-  programs of the same user can ask for it while you are logged in. Environment variables are even
-  easier to read.
+  programs of the same user can ask for it while you are logged in. Environment variables are
+  exposed even more.
 - **Plaintext credential risks:** Storing passwords in plaintext files carries credential
   disclosure risk. Prefer tightly scoped `sudoers` rules and secure operating system
   authentication mechanisms whenever your workflow permits.

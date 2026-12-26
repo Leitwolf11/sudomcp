@@ -30,7 +30,7 @@ started without a new major version.
 
 - **The server starts with `sudomcp serve`.** Add `"args": ["serve"]` to your MCP client.
 - Commands have 30 minutes instead of 120 seconds.
-- Programs are no longer refused by name. The list was easy to get around, for example with
+- Programs are no longer refused by name. The list could be avoided, for example with
   `env bash`, and the documentation promised more than it did.
 
 ### Fixed
